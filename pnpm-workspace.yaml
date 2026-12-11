@@ -1,0 +1,4 @@
+# Supply-chain hardening: only install releases that are at least seven days old
+# (minutes), and refuse packages whose trust level dropped since a prior release.
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade
