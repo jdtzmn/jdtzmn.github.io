@@ -1,5 +1,29 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "categories": { "correctness": "error", "suspicious": "warn" },
-  "ignorePatterns": ["dist", ".astro", ".port"]
+  "ignorePatterns": ["dist", ".astro", ".port"],
+  "overrides": [
+    {
+      "files": ["src/engine/**", "src/components/**", "src/pages/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "tweakpane",
+                "message": "Dev-only; import it from src/lab only."
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["**/lab/**"],
+                "message": "Production code must not import src/lab."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }
