@@ -2,7 +2,7 @@ pre-commit:
   jobs:
     - name: oxlint
       glob: '*.{js,mjs,ts}'
-      run: pnpm exec oxlint {staged_files}
+      run: node_modules/.bin/oxlint {staged_files}
     - name: prettier
-      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      run: node_modules/.bin/prettier --write --ignore-unknown {staged_files}
       stage_fixed: true
