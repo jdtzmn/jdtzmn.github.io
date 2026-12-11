@@ -1,7 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
 
-const chapters = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
+const chapters = (await getCollection('portfolio')).toSorted(
+  (a, b) => a.data.order - b.data.order,
+);
 const rendered = await Promise.all(
   chapters.map(async (chapter) => ({ chapter, ...(await render(chapter)) })),
 );
@@ -18,28 +20,24 @@ const rendered = await Promise.all(
     <a href="#main">Skip to content</a>
     <nav aria-label="Chapters">
       <ul>
-        {
-          chapters.map((chapter) => (
-            <li>
-              <a href={`#${chapter.id}`}>{chapter.data.title}</a>
-            </li>
-          ))
-        }
+        {chapters.map((chapter) => (
+          <li>
+            <a href={`#${chapter.id}`}>{chapter.data.title}</a>
+          </li>
+        ))}
       </ul>
     </nav>
     <main id="main">
-      {
-        rendered.map(({ chapter, Content }, index) => (
-          <section id={chapter.id} aria-labelledby={`${chapter.id}-heading`}>
-            {index === 0 ? (
-              <h1 id={`${chapter.id}-heading`}>{chapter.data.title}</h1>
-            ) : (
-              <h2 id={`${chapter.id}-heading`}>{chapter.data.title}</h2>
-            )}
-            <Content />
-          </section>
-        ))
-      }
+      {rendered.map(({ chapter, Content }, index) => (
+        <section id={chapter.id} aria-labelledby={`${chapter.id}-heading`}>
+          {index === 0 ? (
+            <h1 id={`${chapter.id}-heading`}>{chapter.data.title}</h1>
+          ) : (
+            <h2 id={`${chapter.id}-heading`}>{chapter.data.title}</h2>
+          )}
+          <Content />
+        </section>
+      ))}
     </main>
   </body>
 </html>

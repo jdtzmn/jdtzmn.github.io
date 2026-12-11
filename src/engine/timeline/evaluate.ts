@@ -13,7 +13,11 @@ const trackProgress = (track: Track, progress: number): number =>
  * Pure and absolute: the result depends only on the arguments, never on a
  * previous frame, so reverse scrolling, jumps and deep links all evaluate directly.
  */
-export function evaluate(scrollY: number, layout: Layout, stages: readonly Stage[]): FrameState {
+export function evaluate(
+  scrollY: number,
+  layout: Layout,
+  stages: readonly Stage[],
+): FrameState {
   let stageIndex = 0;
   for (let i = 0; i < stages.length; i++) {
     const top = layout.stageTops[i];

@@ -2,3 +2,7 @@
 # (minutes), and refuse packages whose trust level dropped since a prior release.
 minimumReleaseAge: 10080
 trustPolicy: no-downgrade
+
+# Dependencies allowed to run install scripts (lefthook links its platform binary).
+allowBuilds:
+  lefthook: true
