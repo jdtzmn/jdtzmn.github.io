@@ -20,13 +20,15 @@
     "verify:dist": "node scripts/verify-dist.mjs"
   },
   "dependencies": {
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
     "@tweakpane/core": "^2.0.5",
+    "@types/three": "^0.187.0",
     "lefthook": "^2.2.4",
     "oxlint": "^1.96.0",
     "prettier": "^3.10.2",
