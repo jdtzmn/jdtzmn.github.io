@@ -2,4 +2,3 @@ dist
 .astro
 pnpm-lock.yaml
 .port
-README.md
