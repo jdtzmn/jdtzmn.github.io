@@ -14,7 +14,7 @@ const rendered = await Promise.all(
 
 <BaseLayout>
   <ChapterNav chapters={chapters} />
-  <main id="main">
+  <main id="main" tabindex="-1">
     {rendered.map(({ chapter, Content }, index) => (
       <ChapterSection chapter={chapter} index={index}>
         <Content />

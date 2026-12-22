@@ -63,6 +63,18 @@ test('404 page links back home', async ({ page }) => {
   );
 });
 
+test('skip link moves focus to the main content', async ({ page }) => {
+  await page.goto('/');
+
+  await page.keyboard.press('Tab');
+  await expect(
+    page.getByRole('link', { name: 'Skip to content' }),
+  ).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('main')).toBeFocused();
+});
+
 test('has no detectable accessibility violations', async ({
   page,
 }, testInfo) => {
