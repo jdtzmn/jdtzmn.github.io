@@ -1,24 +1,10 @@
 ---
-import { getCollection, render } from 'astro:content';
-import ChapterNav from '../components/ChapterNav.astro';
-import ChapterSection from '../components/ChapterSection.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { assertValidChapters, sortChapters } from '../lib/portfolio';
-
-const chapters = sortChapters(await getCollection('portfolio'));
-assertValidChapters(chapters);
-const rendered = await Promise.all(
-  chapters.map(async (chapter) => ({ chapter, ...(await render(chapter)) })),
-);
 ---
 
 <BaseLayout>
-  <ChapterNav chapters={chapters} />
-  <main id="main" tabindex="-1">
-    {rendered.map(({ chapter, Content }, index) => (
-      <ChapterSection chapter={chapter} index={index}>
-        <Content />
-      </ChapterSection>
-    ))}
-  </main>
+  <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">
+    Jacob Daitzman
+  </h1>
+  <p class="mt-4 max-w-prose text-lg text-stone-600">Home page coming soon.</p>
 </BaseLayout>

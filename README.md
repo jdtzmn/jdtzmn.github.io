@@ -1,10 +1,10 @@
-# jdtzmn.github.io
+# jacob.daitzman.com
 
-Personal portfolio site built with [Astro](https://astro.build) and deployed as a static site to GitHub Pages.
+Personal site built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com), deployed as a static site to GitHub Pages.
 
 ## Requirements
 
-- Node.js 24.16.0 (pinned in `.tool-versions`)
+- Node.js 26.0.0 (pinned in `.tool-versions`)
 - pnpm 12.29.0 (declared in `package.json`; use `corepack pnpm` if pnpm is not on your `PATH`)
 - Chromium for Playwright (`pnpm exec playwright install chromium`)
 
@@ -22,53 +22,31 @@ pnpm dev
 | `pnpm dev`          | Start the Astro dev server                     |
 | `pnpm build`        | Build the static site into `dist/`             |
 | `pnpm preview`      | Preview the production build                   |
-| `pnpm check`        | Run Astro type and content checks              |
+| `pnpm check`        | Run Astro type checks                          |
 | `pnpm lint`         | Run oxlint                                     |
 | `pnpm format`       | Format the repository with Prettier            |
 | `pnpm format:check` | Verify formatting without changing files       |
-| `pnpm test`         | Run Vitest unit and content checks             |
+| `pnpm test`         | Run Vitest unit tests                          |
 | `pnpm test:e2e`     | Run Playwright browser and accessibility tests |
 
 ## Project structure
 
 ```text
 src/
-  components/          Chapter navigation and chapter section components
-  content/portfolio/   One folder per chapter, with its index.md and images
-  layouts/             Base document layout, metadata and global styles
-  lib/                 Pure helpers for chapter ordering, validation and formatting
-  pages/               Astro pages and static endpoints
-  styles/              Global CSS and design tokens
-  content.config.ts    Content collection loader and frontmatter schema
-  site.ts              Site-wide metadata (URL, title, description, nav label)
-public/                Static files served from the site root
-e2e/                   Playwright browser tests
-.github/workflows/     CI checks and GitHub Pages deployment
+  layouts/BaseLayout.astro   Document shell, navigation, metadata and Tailwind entry
+  pages/                     Home, work, about, writing, 404 and robots.txt
+  styles/global.css          Tailwind CSS entry
+  site.ts                    Site URL, name, description and navigation
+astro.config.ts              Astro, sitemap, Tailwind and prefetch configuration
+e2e/                         Playwright browser tests
+.github/workflows/           CI checks and GitHub Pages deployment
 ```
 
-## Authoring a chapter
+## Pages and styling
 
-Chapters live at `src/content/portfolio/<id>/index.md`. The folder name becomes the section anchor (`#<id>`). Keep the `intro` chapter first and give every chapter a unique positive integer `order`.
+Routes are standard Astro file-based pages in `src/pages/`. To add a page, create `src/pages/<name>.astro` and add its link to `site.nav` in `src/site.ts`.
 
-```yaml
----
-title: Projects
-summary: A short lead sentence for the chapter.
-order: 2
-date: 2026-12-21 # optional
-placeholder: false
-media:
-  - src: ./screenshot.png # optional, relative to this file
-    alt: Description of the image
-links:
-  - label: Example
-    href: https://example.com
----
-```
-
-Frontmatter is validated by `src/content.config.ts`. Images declared in `media` are resolved relative to the chapter file and optimized by Astro. Link `href` values may be absolute `http(s)`, `mailto:`, or `tel:` URLs, site-relative paths such as `/projects`, or fragments such as `#contact`.
-
-Set `placeholder: true` for draft chapters. The unit tests fail on `main` while placeholder chapters remain, so draft copy cannot ship unnoticed.
+Styling uses Tailwind CSS through the `@tailwindcss/vite` plugin. Write utility classes in the markup; `src/styles/global.css` only imports Tailwind.
 
 ## Deployment
 

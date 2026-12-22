@@ -1,8 +1,13 @@
 export const site = {
-  url: 'https://jdtzmn.github.io',
-  name: 'Jacob',
-  title: 'Jacob',
-  description: 'Personal portfolio of Jacob.',
+  url: 'https://jacob.daitzman.com',
+  name: 'Jacob Daitzman',
+  title: 'Jacob Daitzman',
+  description: 'Personal site of Jacob Daitzman.',
   lang: 'en',
-  navLabel: 'Chapters',
+  nav: [
+    { href: '/', label: 'Home' },
+    { href: '/work/', label: 'Work' },
+    { href: '/about/', label: 'About' },
+    { href: '/writing/', label: 'Writing' },
+  ],
 } as const;
