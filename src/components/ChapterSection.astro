@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, headingId, headingLevel } from '../lib/portfolio';
+
+interface Props {
+  chapter: CollectionEntry<'portfolio'>;
+  index: number;
+}
+
+const { chapter, index } = Astro.props;
+const { title, summary, date, media, links, placeholder } = chapter.data;
+const Heading = headingLevel(index);
+const id = headingId(chapter.id);
+---
+
+<section
+  class="chapter"
+  id={chapter.id}
+  aria-labelledby={id}
+  data-placeholder={placeholder ? 'true' : undefined}
+>
+  <Heading id={id}>{title}</Heading>
+  <p class="summary">{summary}</p>
+  {placeholder && (
+    <p class="placeholder-note" role="note">
+      Placeholder content — replace before launch.
+    </p>
+  )}
+  {date && (
+    <p class="date">
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
+    </p>
+  )}
+  <slot />
+  {media.length > 0 && (
+    <div class="media">
+      {media.map((item) => (
+        <Image src={item.src} alt={item.alt} />
+      ))}
+    </div>
+  )}
+  {links.length > 0 && (
+    <ul class="links">
+      {links.map((link) => (
+        <li>
+          <a href={link.href}>{link.label}</a>
+        </li>
+      ))}
+    </ul>
+  )}
+</section>

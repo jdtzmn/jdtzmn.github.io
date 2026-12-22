@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
+import { site } from './src/site';
 
 export default defineConfig({
-  site: 'https://jdtzmn.github.io',
+  site: site.url,
   output: 'static',
 });
