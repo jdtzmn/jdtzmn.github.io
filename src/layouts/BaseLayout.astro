@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import { site } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const pageTitle =
+  title && title !== site.title ? `${title} | ${site.title}` : site.title;
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+  </head>
+  <body class="min-h-screen bg-stone-50 text-stone-900 antialiased">
+    <header class="mx-auto max-w-3xl px-6 pt-10">
+      <a
+        class="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-6 focus:z-10 focus:bg-stone-900 focus:px-3 focus:py-2 focus:text-stone-50"
+        href="#main"
+      >
+        Skip to content
+      </a>
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <a class="text-sm font-semibold tracking-tight" href="/">
+          {site.name}
+        </a>
+        <nav aria-label="Primary">
+          <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            {site.nav.map((item) => (
+              <li>
+                <a
+                  class="text-stone-600 underline-offset-4 hover:text-stone-900 hover:underline"
+                  href={item.href}
+                  aria-current={currentPath === item.href ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1" class="mx-auto max-w-3xl px-6 py-16 sm:py-24">
+      <slot />
+    </main>
+  </body>
+</html>
